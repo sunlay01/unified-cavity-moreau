@@ -1,18 +1,21 @@
 # Falsified Hypotheses Graveyard
 
-## Epoch 00 (Branch 0 / Round 01) — Killed Claims, Metrics & Bugs
-1. **`cancel_ratio = -du_tr / ds_tr` 作为核心校准指标（已废弃）**：V-REx 使分母 `ds_tr -> 0` 引发 `0/0` 奇异（`cal_k0.0` 跳变 `-0.6259` vs `+1.1610`；`cal_k0.002` 误差 `1.9807`），必须拆分为 `du_tr` 与 `ds_tr`。
-2. **旧版 `_prox_2d_exact` 跳过 `qv < 0` 拐点（已在 E01 修复）**：`q=-0.8` 网格反例 Gap=`0.0916`。
-3. **`theory.md` L28 陈旧高记忆 PR 引用与单种子 `BLIND_SEED=1`（已废弃）**：`k=0.80` 实测 `PR=(1.191,1.168)` 非 `1.31-1.38`；单种子致 `hold_gammas1.8_k0.04_ood` 在 R0/R1 间跳变 `0.341`。
+## Prior Killed Claims & Protocols (Epoch 00–01 Summary)
+1. **`cancel_ratio = -du_tr / ds_tr` 指标**：V-REx 下 `ds_tr -> 0` 触发 `0/0` 奇异（误差 `1.98`），永久拆分为 `du_tr` 与 `ds_tr`。
+2. **跳过 `qv < 0` 拐点的近端算子、单种子 `BLIND_SEED=1` 与擅删锁定零值 ID**：分别导致 `q=-0.8` 间隙 `0.0916`、跨轮 `0.341` 跳变及 `DROPPED_LOCKED_IDS` 阻断。
+3. **纯 Python 嵌套求根与高斯 MC 自采样伪验证**：单点 `5.5s` 致 Gate 24 项超时 `nan`；未训网络的高斯 MC 公式自对比永久禁入实证集。
+4. **“仅升阶 Gauss-Hermite 即可消除近零边际 OOD 高估”与“280 步欠收敛下的 LEACE 非衰减下界”**：升阶无半空间捕获仍高估 OOD `+0.20`；前轮 `n=2000` `leace_u_ratio=0.1825` 已被充分收敛实测（`0.09131`）证伪为欠收敛假象。
 
-## Epoch 01 (Branch 0 / Round 01) — Newly Killed Claims, Protocols & Implementations
-4. **声称：可通过删除 4 个零值锁定 ID 规避相对误差奇点（违规阻断）**
-   - **最小反例**：`round_01` 擅自删去 `round_00` 中的 `cal_gate_disjoint_yc_inter`、`cal_k0.0_ds_tr`、`cal_k0.0_du_tr`、`cal_k0.0_ratio_us_uc`，直接触发 `Gate v3` `STALLED`（`DROPPED_LOCKED_IDS`）。零值项必须保留并通过合法绝对容差或替代协议处理，严禁擅删锁定集。
-5. **声称：纯 Python 嵌套 `17x17 / 21x21` Gauss-Hermite 求解器可直接用于 Gate 重算（性能证伪）**
-   - **最小反例**：实测 `solver._solve_2d_moreau(cal_k0.08)` 单次耗时 `5.502s`，导致 `Gate v3` 批量重算超时并在 `gate_summary.md` 中产生 **24 项 `nan`**（`NormErr=1000`、`mean_error=378.9`、`beats_baselines=False`）。后续实现必须 NumPy 向量化（目标全量 `< 2s`）。
-6. **声称：`hold_gate_merged_gain`、`hold_gate_merged_inter` 与 `hold_cavity_bbp_cos` 已实证门控与 BBP 机制（重申禁令：Oracle 同义反复）**
-   - **最小反例**：`run_experiments.py` L133–139（`if "ms" in case:`）与 L190–211（`run_cavity_bbp_exp`）仍未训练任何神经网络，直接将理论参数注入高斯 MC 采样并与公式闭合对比（误差 `0.00002–0.002`）。三项严禁再作为实证条目提交，必须彻底剔除并替换为真实训练网络与 ResNet-18 端到端检验。
-7. **假说：单纯提升 Gauss-Hermite 精度（`9x9 -> 17x17/21x21`）+ 解析条件 CDF 即可消除过渡/记忆区 OOD 精度偏差（已证伪）**
-   - **最小反例**：升阶后的无 Bug 理论在 11/17 个 OOD 测点上仍系统高估 `+0.0923` 至 `+0.2400`（如 `cal_k0.08`: `0.5287` vs `0.3254`；`hold_k0.05`: `0.6709` vs `0.4615`；`fresh_hold_erm_k0.15`: `0.3562` vs `0.2441`），且 `k=0.002` `du_tr` 误差仍达 `58.0%`。问题不在积分阶数，而在有限样本/有限宽度/优化收敛与近零边际动力学失配。
-8. **假说：记忆态 V-REx 的 `leace_u_ratio` 在 $n \ge 1000$ 严格按纯零总体对比度 $1/\sqrt{n}$ 缩尺（在当前训练协议下被证伪）**
-   - **最小反例**：`hold_vrex_k0.08_leace_u_ratio`（$n=1000$）理论 `0.1879`、实测 `0.1729`；扩至 $n=2000$（`hold_vrex_k0.08_n2000_leace_u_ratio`）理论降至 `0.1338`，但实测反升至 `0.1825`（未按 $1/\sqrt{n}$ 衰减）。
+## Newly Killed Hypotheses & Implementation Bugs (Outer Loop Epoch 00: B0 & B1)
+5. **【伪实验一票否决】B1 用代数恒等式冒充 ResNet-18 斜投影实测并矮化 `warm_100` 基线**
+   - **最小反例**：`B1/run_experiments.py:L440` 对 7 项 `anisotropy_amplified_error` 未执行任何 LEACE 头干预，直接返回 `lam_rat * sqrt(1 - cos_emp^2)` 同义反复（且 `L435` 在 `N_val=2000` 仍用 `replace=True` 有放回采样）；同时 `L414` 对 `warm_100` 用 `mode="total"` 压低至 `48.2%`，却在 `L418` 给空腔 `N=640` 用 `mode="within_y"`（`52.9%`），掩盖了同口径 `within_y` 下 `warm_100`（`55.3%`）优于空腔 `N=640` 的事实。
+6. **【特权先知泄漏】向 ResNet-18 `case` 硬编码注入测试集 `paired_view` 与全池事后经验矩，以及未推导硬编码正则**
+   - **最小反例**：`B0/run_experiments.py:L390` 与 `B1/run_experiments.py:L465-470` 将测试集反事实差分算得的 `cos_pop_true=0.999679` 及全池 `norm_dpop2, tr_noise_perp, pr_perp, lam1_wy` 写入输入字典冒充零参数预测；`B0/solver.py:L714` 硬编码未推导经验公式 `gamma = 0.25 * sqrt(d_dim / n_val)` 与 `top_k=1`。
+7. **【数学推导错误】B1 计算 V-REx 屏蔽相关性 `rho_lh^2` 时漏算 16 格间离散协方差（全协方差律残缺）**
+   - **最小反例**：`B1/solver.py:L556-560` 中 `cov_hl` 与 `var_h_tot` 仅对格内高斯节点 `_W_FIN` 积分，分母 `var_l_tot` 却用全环境总方差，致 `rho_lh^2` 从真值 `0.8728` 暴跌至 `0.0241`，屏蔽失效（`eff_clamp2 -> 1`），在 `hold_vrex_k0.08_n2000_leace_u_ratio` 产生 `0.1343` vs `0.09131`（`NormErr = 0.4712`，全场最大瓶颈）。
+8. **【变分不一致与旋转破缺】B1 半空间捕获事后覆写近端解却漏更雅可比 `J`，且用下三角 Cholesky 压缩噪声子空间**
+   - **最小反例**：`B1/solver.py:L242-273` 在 `tr5..tr8` 分支覆写 `best_zp, best_zm, hp_out, hm_out` 但保留旧 `best_j00..j11`（且置 `best_kc=0`），破坏 Onsager 磁化率 `V` 自洽，致 `fresh_hold_k0.12_w32_src_conf_acc`（`0.8614` vs `0.9490`）与 `cal_k0.8_du_tr`（`-0.3288` vs `-0.3742`）MISS；`B1/run_experiments.py:L88-94` 下三角 Cholesky 破坏各向同性初值与 Adam 逐坐标非旋转不变性。
+9. **【欠宽量化伪证伪与低记忆冻结】B0 用 `width=16 + fp16` 训练 MLP，且对 `k>0` 冻结 `du_tr/ds_tr` 有限样本修正、对 `q_e` 取绝对值反号**
+   - **最小反例**：`B0/run_experiments.py:L50` `width=16, use_fp16=True` 导致 `hold_gammas1.8_k0.04_ood` 跌至 `0.4437`（收敛 `float32` 宽网为 `0.5913`），误触发 `ROOT_ASSUMPTION_FALSIFIED:A3`；`B0/solver.py:L519` 除以 `abs(q_e)` 在 `q_e<0` 反号，且 `L557-565` 在 `k>0` 仅更新 `ood_acc/ratio_us_uc` 而冻结 `du_tr/ds_tr`，致 `L_inf=0.6706` 及 `k=0.002..0.08` 连续 MISS。
+10. **【性能假象与退化指标】以热缓存耗时冒充 `<1s` 向量化，以及用恒零对称项 `yc_interaction` 检验 Merged 门控**
+    - **最小反例**：新建子进程冷启动实测 `B0=1.965s`（77 项）、`B1=1.676s`（82 项），所谓 `0.003s` 仅系进程内缓存命中；无偏反对称 ReLU 下 Merged 与 Disjoint 的 `yc_interaction` 理论均恒为 `0`（与零基线全同，无判别力）。

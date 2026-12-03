@@ -1,20 +1,22 @@
 # Verified Findings Ledger
 
-## Epoch 00 (Branch 0 / Round 01) — Verified Core Assets & Anomalies
-- **A1 双原型凝聚与 Cover 容量边界**：`round_01/empirical_raw.json` 中 $\kappa_\xi=0.01$ 时 `PR(+/-)=(1.022, 1.124)`、$\kappa_\xi=0.08$ 时 `(1.045, 1.030)`，呈现双原型凝聚；小维数过容量区（`d_xi=50, n=1000`）`PR(+/-)=(11.606, 12.545)` 证伪线性 $d_\xi/n$ 判据并证实 Cover 容量分裂边界（A4）。
-- **A3 比例极限二维空腔 Moreau 标度不变性**：$\beta_\xi=1/3, \kappa_\xi=0.08$ 从 $n=500 \to 1000$，`Tr(Q_proto)=0.059 -> 0.074`，`nu_conf=0.713 -> 0.731`。
+## Prior Verified Structural Invariants (Retained Core)
+- **A1 双原型凝聚与 A4 Cover 容量分裂边界**：真实 5 种子收敛 ReLU MLP 在 $\kappa_\xi \le 0.08$ 稳健呈现双原型凝聚（`PR <= 1.06`，如 B1 `cal_k0.08_pr_pos`: `1.009` vs `1.043`）；小维数过容量区（`d_xi=50, n=1000`）出现多方向分裂（`PR = 7.45–12.55`），证伪简单线性 $d_\xi/n$ 判据并确立 Cover 容量边界。
+- **高记忆区微观序参量闭合**：凝聚态 L2 系数 `2*mu_l2` 与分段凸近端解在 $\kappa_\xi \in [0.08, 0.80]$ 对 `nu_conf`（`k=0.08`: `0.763` vs `0.744`；`k=0.25`: `1.403` vs `1.355`；`k=0.8`: `2.200` vs `2.136`）及 `ratio_us_uc`（误差 `<3.5%`）稳健闭合。
+- **真实 5 种子 Patch-CNN 感受野门控增益定律（A5）**：真实训练 `width=128` Disjoint 与 Merged Patch-CNN（彻底剔除高斯 MC 自采样后）前向预测精准命中 `mean_gain`：Disjoint（`1.011` vs `1.004`；`gs=1.8`: `1.109` vs `1.119`，误差 `<0.9%`），Merged（`1.177` vs `1.185`；`gs=1.4`: `1.387` vs `1.405`；`gs=1.6`: `1.284` vs `1.302`，误差 `0.7%–1.4%`）。
 
-## Epoch 01 (Branch 0 / Round 01) — Arbiter-Verified Core Assets & Open Gaps
+## Outer Loop Epoch 00 (Dual-Branch B0 & B1 / Round 01) — Arbiter-Verified Assets & Anomalies
 
-### 1. Confirmed Structural Invariants & Verified Fixes (Retained)
-- **A1/A3 微观核心继续稳健成立**：`empirical_raw.json` 显示 `A1` 在 $\kappa_\xi\le 0.08$ 保持 `max_PR=1.072 <= 1.30`；`A3` 在 $\beta_\xi=1/3,\kappa_\xi=0.08$ 跨 $n=500,1000,2000$ 得 `Tr(Q)=0.0715, 0.0651, 0.0726`（相对展宽 `11.6%`）。
-- **高记忆区微观序参量精准闭合**：`predictions_locked.json` 对 `cal_k0.08_nu_conf`（`0.7605` vs `0.7480`，误差 `1.7%`）、`cal_k0.25_nu_conf`（`1.419` vs `1.372`，`3.4%`）、`cal_k0.8_nu_conf`（`2.197` vs `2.182`，`0.6%`）及 `du_tr`（`k=0.08`: `-0.3016` vs `-0.3093`；`k=0.25`: `-0.3920` vs `-0.4003`；`k=0.8`: `-0.3575` vs `-0.3591`）均保持 `0.4%–3.4%` 精度。
-- **真实训练 Patch-CNN 门控前向闭合**：`run_experiments.py` 真实训练 `width=128` 双块/合并网络（非 Oracle 分支）与理论高度吻合：`cal_gate_disjoint_mean_gain`（`1.0114` vs `0.9991`，误差 `1.2%`）、`fresh_hold_gate_disjoint_gain`（`1.109` vs `1.093`，误差 `1.5%`）、`hold_patchcnn_merged_gain`（`1.1773` vs `1.1775`，误差 `0.01%`）。
-- **已核验局部数学修复**：`solver.py` 修复了 `_prox_2d_exact_scalar` 在 `q<0` 的边界/分段凸分支，且推导确认凝聚态 L2 正则系数为 `2*mu_l2`（对应 $\mu_{L_2}(\|W_+\|^2+\|W_-\|^2)$）；61 项锁定预测对实测均值相对误差为 `0.1655`（在未超时前显著优于常数基线）。
-- **LEACE 训练态 vs 空腔态分离定性成立**：V-REx `k=0.08` 经验对比度比值压降至 `0.1729–0.1825`，远低于 ERM 的 `0.7396`（`cal_leace_erm_u_ratio` 预测 `0.8708`）。
+### 1. Newly Verified Mechanisms (Passed Critic + Occam Cross-Audit)
+- **A3 比例极限标度不变性在收敛 `float32` 宽网络下确证成立**：B0 触发 `ROOT_ASSUMPTION_FALSIFIED:A3` 经核查系 `width=16 + fp16` 欠宽量化失真所致；B1 在 `float32` 充分收敛下 `hold_k0.08_tr_q`（`0.0765` vs `0.0750`，误差 `2.0%`）与 `hold_gammas1.8_k0.04_ood`（`0.5447` vs `0.5913`）均命中，证实 A3 本身未破。
+- **近零边际与冲突组跃迁的半空间捕获机制（定性+主区定量突破）**：引入横向顺应度调和自反应 `v_self` 后，一举消除了前轮过渡/记忆区 `+0.09~+0.24` 的系统性 OOD 高估（`cal_k0.08_ood_acc`: `0.5300` vs `0.5523`；`hold_k0.05_ood`: `0.6682` vs `0.7105`），并首次闭合 `k=0.25` 源域冲突组精度跃迁（`0.9885` vs `0.9962`）。但因未同步更新近端雅可比 `J` 且忽略有限宽度涨落，`w=32, k=0.12` 仍偏低 `9.2%`（`0.8614` vs `0.9490`）。
+- **充分收敛后 V-REx LEACE 对比度呈单调缩尺衰减（推翻前轮 `0.1825` 平台假象）**：前轮 `n=2000` 反升至 `0.1825` 实为 280 步欠收敛残差；充分收敛后 `k=0.08` 实测 `leace_u_ratio` 随样本量单调下降：`n=500` 为 `0.2440`、`n=1000` 为 `0.1450`、`n=2000` 降至 `0.09131`，逼近全协方差屏蔽修正下的 $1/\sqrt{n}$ 标度律。
+- **低记忆区（$\kappa_\xi \le 0.002$）链式比值闭合与刚性峡谷非微扰残差**：2 倍链式修正闭合了 `k=0`（`0.2102` vs `0.2283`）与 `k=0.002`（`0.3951` vs `0.4087`）的 `ratio_us_uc`；但 `k=0.002, lam=50` 的 `du_tr`（`-0.0655` vs `-0.0952`）与 `ds_tr`（`0.1222` vs `0.1435`）在双分支均 MISS，揭示刚性 V-REx 峡谷中多模横向对称破缺超出单模秩-1 Hessian 微扰。
+- **真实 3 种子 ResNet-18 CIFAR–MNIST 的 BBP 余弦收敛与早停基线交叉边界**：
+  1. 空腔估计方向余弦 `cos(d_hat, d_true)` 在 `N_val=80..2000`（V-REx 与 IRMv1）实测与 BBP 预测误差 `<= 0.022`；
+  2. B0 真实运行 `within_y` LEACE 头擦除证实斜投影残余保留率 `shortcut_retention_ratio`（`N_val=320/640/1000` 预测 `0.353/0.293/0.275` vs 实测 `0.356/0.290/0.273`，误差 `<1%`）；
+  3. **关键基线对照（NO-GO 边界信号）**：公平采用同口径 `within_y` LEACE 时，零额外数据早停基线 `warm_100 + within_y LEACE` 达 **`55.3%` OOD**，显著高于过参数化记忆态 `step=500` 配合 `N_val=640` 空腔数据的 `52.9%`（直至更大 `N_val` 才逼近反超）。
 
-### 2. Confirmed Discrepancies, Bottlenecks & Open Gaps (Must Resolve in Epoch 02)
-- **核心 OOD 精度跨区系统高估（+0.092 至 +0.240）**：11/17 个 OOD 测点出现同向正偏差，涵盖过渡/记忆/ERM 工况（如 `cal_k0.08_ood_acc`: `0.5287` vs `0.3254`, `+0.2033`；`hold_k0.05_ood`: `0.6709` vs `0.4615`, `+0.2094`；`hold_gammas1.8_k0.04_ood`: `0.5613` vs `0.3214`, `+0.2400`；`fresh_hold_erm_k0.15_ood`: `0.3562` vs `0.2441`, `+0.1121`）。`k=0.08` 处 $\gamma_c w_c=0.9114$ 与 $\gamma_s w_s=0.8950$ 紧贴零边际，理论微偏即引发 OOD 精度剧烈翻转。
-- **低记忆区 (`k=0.002`) 序参量失准**：`du_tr`（`-0.0677` vs `-0.1614`，误差 `58.0%`）与 `ratio_us_uc`（`0.3880` vs `0.7163`，误差 `45.8%`）均表明实测捷径残留显著高于理论。
-- **LEACE `1/sqrt(n)` 缩尺反常**：`hold_vrex_k0.08_leace_u_ratio`（$n=1000$: `0.1729` vs 预测 `0.1879`）升至 $n=2000$（`hold_vrex_k0.08_n2000_leace_u_ratio`: `0.1825` vs 预测 `0.1338`），未随 $1/\sqrt{n}$ 下降，提示存在有限步长优化残差或非零 $U_{\text{pop}}^{\text{tr}}$ 下界。
-- **性能与端到端基线缺口**：纯 Python 289/441 节点嵌套求根致 `cal_k0.08` 单次求解达 `5.502s`（Gate 重算 24 项超时返 `nan`）；`run_experiments.py` 仅跑 1–2 个种子且仅 280 步 Adam（前 30 步 `lam=0`），且仍缺 `input_bundle/audit_resnet18_cifarmnist.py` 真实端到端 ResNet-18 闭环验证。
+### 2. Remaining Hard Gaps to Close in Next Epoch
+- **冷启动求解速度未达 `<1s`**：独立子进程冷启动全量 `predict()` 实测 B0 为 **`1.965s`**（77 项）、B1 为 **`1.676s`**（82 项），均超 `<1s` 硬红线。
+- **ResNet-18 零泄漏前向化**：必须剥离注入 `case` 的测试集 `paired_view` 与全池特权常数，全部谱矩仅许由源域/空腔特征自举或由 RMT 结构定律零参数给出，并显式纳入公平同口径 `warm_100 + within_y LEACE` 基线。
