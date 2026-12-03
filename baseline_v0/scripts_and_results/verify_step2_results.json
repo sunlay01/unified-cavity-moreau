@@ -1,0 +1,26 @@
+{
+  "LocalPatch_ConvGAP": {
+    "ood_raw": 0.3614,
+    "core_ceil": 0.8208,
+    "ood_oracle_oblique": 0.4851,
+    "flip_after": 0.1231,
+    "emp_mean_gain": 2.562801436789334,
+    "th_mean_gain": null,
+    "emp_yc_interaction": -0.000708153790293542,
+    "th_yc_interaction": null,
+    "var_xbot_interaction": -0.00032281165532899967,
+    "s_het_xbot_ratio": 0.0
+  },
+  "MergedRF_Layer": {
+    "ood_raw": 0.4389,
+    "core_ceil": 0.8178,
+    "ood_oracle_oblique": 0.6779,
+    "flip_after": 0.1314,
+    "emp_mean_gain": 3.2036909775719047,
+    "th_mean_gain": 3.203120201144224,
+    "emp_yc_interaction": 0.10620470446892338,
+    "th_yc_interaction": 0.10472206083760982,
+    "var_xbot_interaction": 0.305643635415225,
+    "s_het_xbot_ratio": 0.027738863861785756
+  }
+}
