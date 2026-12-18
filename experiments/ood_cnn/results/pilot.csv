@@ -1,0 +1,17 @@
+data,rho,method,flip,input_map_active,Raw_E2E_NoGrp,XRM_DFR_ValCV_NoGrp,Official_DFR_ValCV_Oracle
+Dominoes,95,off,0.901562511920929,False,4.37,57.5,60.0
+Dominoes,95,old,0.8843749761581421,False,3.75,62.42,62.42
+Dominoes,95,fixed,0.0,True,71.43,73.75,76.25
+Dominoes,95,shuffle,0.8734375238418579,True,7.5,60.62,62.5
+Dominoes,99,off,1.0,False,0.0,54.78,56.05
+Dominoes,99,old,0.9984375238418579,False,0.0,56.69,48.75
+Dominoes,99,fixed,1.0,False,0.0,54.78,56.05
+Dominoes,99,shuffle,1.0,False,0.0,54.78,56.05
+CMNIST,95,off,0.973437488079071,False,1.12,4.44,4.44
+CMNIST,95,old,0.0,False,61.31,59.12,59.12
+CMNIST,95,fixed,0.0015625000232830644,True,54.17,59.75,59.75
+CMNIST,95,shuffle,0.940625011920929,True,2.25,48.81,48.81
+CMNIST,99,off,0.9984375238418579,False,0.0,45.93,45.93
+CMNIST,99,old,0.0,False,63.7,61.01,61.01
+CMNIST,99,fixed,0.9984375238418579,False,0.0,45.93,45.93
+CMNIST,99,shuffle,0.9984375238418579,False,0.0,45.93,45.93

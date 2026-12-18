@@ -1,0 +1,24 @@
+﻿批次,成功来源或核验状态,返回条目含图节点,缺口
+cavity.json,openalex,121,
+cite_cavity.json,"verified openalex,semantic_scholar",55,[]
+cite_mpe.json,not_found ,0,[]
+cite_mpe2.json,verified ,1,"[('semantic_scholar', None)]"
+cite_starve.json,not_found ,0,[]
+cite_starve2.json,verified semantic_scholar,71,[]
+competition.json,openalex,96,
+influence.json,openalex,91,
+nas_cavity_method_perceptron.json,openalex+crossref+arxiv,44,semantic_scholar:rate_limited
+nas_expand1.json,,0,openalex:rate_limited
+nas_feature_competition_neural_networks.json,openalex+crossref+arxiv,53,semantic_scholar:rate_limited
+nas_gradient_starvation.json,openalex+crossref+arxiv,46,semantic_scholar:rate_limited
+nas_leave-one-out_influence_SGD.json,openalex+crossref+arxiv,37,semantic_scholar:rate_limited
+nas_second1.json,,0,openalex:rate_limited
+nas_second2.json,,0,stopped after rate limit
+nas_spurious_correlations_group_robustness.json,openalex+crossref+arxiv,40,semantic_scholar:rate_limited
+nas_trajectory_data_attribution_Adam.json,openalex+crossref+arxiv+semantic_scholar,49,
+or_data_attribution.json,OpenReview,30,
+or_feature_learning.json,OpenReview,23,429/partial
+or_gradient_starvation.json,OpenReview,7,429/partial
+or_group_robustness.json,OpenReview,0,429/partial
+or_influence_functions.json,OpenReview,0,429/partial
+or_spurious_correlations.json,OpenReview,30,

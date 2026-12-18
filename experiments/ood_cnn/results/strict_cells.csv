@@ -1,0 +1,7 @@
+cell,passed,checks,methods,wga_total,wga_diff,updates,first_diff,meta,states,projections,results,trajectory
+18c-rho95,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",25,550,0,73600,,True,True,True,True,True
+18n-rho95,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",25,550,0,73600,,True,True,True,True,True
+50c-rho95,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",23,506,0,63600,,True,True,True,True,True
+50n-rho95,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",23,506,0,63600,,True,True,True,True,True
+cm-rho95,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",23,506,0,30840,,True,True,True,True,True
+cm-rho99,True,"{'meta': True, 'states': True, 'projections': True, 'results': True, 'trajectory': True}",23,506,0,30840,,True,True,True,True,True

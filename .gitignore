@@ -7,3 +7,14 @@ __pycache__/
 *.ckpt
 *.npz
 wandb/
+
+# Local OOD-CNN scratch and original exports
+/work/
+/outputs/
+/experiments/ood_cnn/*.log
+/experiments/ood_cnn/*-rho*/
+/experiments/ood_cnn/cm-OmitSubpop/
+/experiments/ood_cnn/singleloo/
+/experiments/ood_cnn/qresults/
+/experiments/ood_cnn/qrecords/
+/experiments/ood_cnn/records/

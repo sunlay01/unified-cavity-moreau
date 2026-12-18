@@ -1,0 +1,4 @@
+method,flip,Raw_E2E_NoGrp,AFR_Bal0hp_NoGrp,AFR_ValClsBal_NoGrp,XRM_DFR_Tr_NoGrp,XRM_DFR_ValCV_NoGrp,AFR_OracleVal,Official_DFR_Tr_Oracle,Official_DFR_Val50_Oracle,Official_DFR_ValCV_Oracle,PostCone_Tr_LEACE_Oracle,PostCone_Val_LEACE_Oracle
+off,0.909375011920929,3.12,3.12,3.12,10.19,54.14,3.12,8.92,51.88,52.23,5.0,54.78
+rank,0.9281250238418579,3.12,3.12,3.12,11.87,56.25,3.12,10.63,54.78,59.24,5.62,51.88
+graph,0.0,69.38,69.38,69.38,69.38,67.5,69.38,69.38,66.25,67.5,65.62,70.0
